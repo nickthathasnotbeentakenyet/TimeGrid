@@ -461,7 +461,7 @@ function drawSimpleQR(canvas, text) {
   ctx.fillStyle = '#FFFFFF';
   ctx.fillRect(0, 0, size, size);
 
-  const modules = 33;
+  const modules = 33; // QR Version 3-L (до 53 байт)
   const grid = Array.from({ length: modules }, () => Array(modules).fill(null));
 
   const placeFinder = (r, c) => {
@@ -484,19 +484,22 @@ function drawSimpleQR(canvas, text) {
   placeFinder(0, modules - 7);
   placeFinder(modules - 7, 0);
 
+  // Выравнивающий узор (Alignment pattern) на (24, 24) для Version 3
   for (let dr = -2; dr <= 2; dr++) {
     for (let dc = -2; dc <= 2; dc++) {
       const isBlack = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
-      grid[26 + dr][26 + dc] = isBlack ? 1 : 0;
+      grid[24 + dr][24 + dc] = isBlack ? 1 : 0;
     }
   }
 
+  // Полосы синхронизации (Timing patterns)
   for (let i = 8; i < modules - 8; i++) {
     const bitVal = i % 2 === 0 ? 1 : 0;
     if (grid[6][i] === null) grid[6][i] = bitVal;
     if (grid[i][6] === null) grid[i][6] = bitVal;
   }
 
+  // Резерв под форматную информацию и тёмный модуль
   for (let i = 0; i < 9; i++) {
     if (grid[8][i] === null) grid[8][i] = 0;
     if (grid[i][8] === null) grid[i][8] = 0;
@@ -508,23 +511,69 @@ function drawSimpleQR(canvas, text) {
   }
   grid[modules - 8][8] = 1;
 
-  const bytes = new TextEncoder().encode(text.slice(0, 76));
-  const bits = Array.from('0100', Number);
+  // Кодирование данных (Byte mode, 55 байт данных + 15 байт Рида-Соломона)
+  const bytes = new TextEncoder().encode(text.slice(0, 53));
+  const bits = '0,1,0,0'.split(',').map(Number);
   for (let i = 7; i >= 0; i--) bits.push((bytes.length >> i) & 1);
   bytes.forEach((b) => {
     for (let i = 7; i >= 0; i--) bits.push((b >> i) & 1);
   });
-  bits.push(0, 0, 0, 0);
+  for (let i = 0; i < 4 && bits.length < 440; i++) bits.push(0);
   while (bits.length % 8 !== 0) bits.push(0);
 
+  const dataCodewords = [];
+  for (let i = 0; i < bits.length; i += 8) {
+    let val = 0;
+    for (let b = 0; b < 8; b++) val = (val << 1) | bits[i + b];
+    dataCodewords.push(val);
+  }
   const padBytes = [0xEC, 0x11];
   let padIdx = 0;
-  while (bits.length < 640) {
-    const pb = padBytes[padIdx % 2];
-    for (let i = 7; i >= 0; i--) bits.push((pb >> i) & 1);
-    padIdx++;
+  while (dataCodewords.length < 55) {
+    dataCodewords.push(padBytes[padIdx++ % 2]);
   }
 
+  // Арифметика поля Галуа GF(256) и генераторный полином степени 15
+  const gfExp = new Uint8Array(512);
+  const gfLog = new Uint8Array(256);
+  let x = 1;
+  for (let i = 0; i < 255; i++) {
+    gfExp[i] = x;
+    gfLog[x] = i;
+    x <<= 1;
+    if (x & 0x100) x ^= 0x11d;
+  }
+  for (let i = 255; i < 512; i++) gfExp[i] = gfExp[i - 255];
+  const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : gfExp[gfLog[a] + gfLog[b]]);
+
+  let gen = new Array(1).fill(1);
+  for (let i = 0; i < 15; i++) {
+    const nextGen = new Array(gen.length + 1).fill(0);
+    const factor = gfExp[i];
+    for (let j = 0; j < gen.length; j++) {
+      nextGen[j] ^= gen[j];
+      nextGen[j + 1] ^= gfMul(gen[j], factor);
+    }
+    gen = nextGen;
+  }
+
+  const msg = [...dataCodewords, ...new Array(15).fill(0)];
+  for (let i = 0; i < 55; i++) {
+    const coef = msg[i];
+    if (coef !== 0) {
+      for (let j = 0; j < gen.length; j++) {
+        msg[i + j] ^= gfMul(gen[j], coef);
+      }
+    }
+  }
+  const allCodewords = [...dataCodewords, ...msg.slice(55)];
+
+  const finalBits = [];
+  allCodewords.forEach((cw) => {
+    for (let i = 7; i >= 0; i--) finalBits.push((cw >> i) & 1);
+  });
+
+  // Заполнение модулей змейкой с маской 0: (r + c) % 2 === 0
   let bitCursor = 0;
   let upward = true;
   for (let col = modules - 1; col > 0; col -= 2) {
@@ -534,7 +583,7 @@ function drawSimpleQR(canvas, text) {
       for (let dc = 0; dc < 2; dc++) {
         const c = col - dc;
         if (grid[r][c] === null) {
-          const rawBit = bits[bitCursor++] || 0;
+          const rawBit = finalBits[bitCursor++] || 0;
           grid[r][c] = ((r + c) % 2 === 0) ? (rawBit ^ 1) : rawBit;
         }
       }
@@ -542,7 +591,8 @@ function drawSimpleQR(canvas, text) {
     upward = !upward;
   }
 
-  const fmtBits = Array.from('111011111000100', Number);
+  // Форматная информация: уровень коррекции L (01) + маска 0 (000) -> 111011111000100
+  const fmtBits = '1,1,1,0,1,1,1,1,1,0,0,0,1,0,0'.split(',').map(Number);
   const f1Rows = '8,8,8,8,8,8,8,8,7,5,4,3,2,1,0'.split(',').map(Number);
   const f1Cols = '0,1,2,3,4,5,7,8,8,8,8,8,8,8,8'.split(',').map(Number);
   const f2Rows = [
@@ -559,7 +609,7 @@ function drawSimpleQR(canvas, text) {
     grid[f2Rows[idx]][f2Cols[idx]] = b;
   });
 
-  const quiet = 2;
+  const quiet = 3;
   const total = modules + quiet * 2;
   const cell = size / total;
   ctx.fillStyle = '#16181D';
@@ -576,6 +626,7 @@ function drawSimpleQR(canvas, text) {
     }
   }
 }
+
 /* ==========================================================================
    СЕКЦИЯ 6: РЕНДЕР ЕДИНОГО РАСПИСАНИЯ (1–4 КАРТОЧКИ) И ПРОГРЕСС ДНЯ
    ========================================================================== */
