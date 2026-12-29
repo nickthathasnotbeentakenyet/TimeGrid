@@ -1018,8 +1018,54 @@ select {
 
 @media (max-width: 540px) {
   .hint-desktop { display: none; }
+  
   .main-title-bar {
-  gap: 10px;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .main-title-bar h3 {
+    margin: 0;
+  }
+
+  /* Мобильная статистика: график по центру + спойлер легенды в 2 колонки */
+  .chart-body {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .columns-chart {
+    width: 100% !important;
+    max-width: 100%;
+    justify-content: space-around;
+  }
+
+  .legend-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11.5px;
+    padding: 4px 10px;
+    background: var(--bg-subtle);
+    border-color: var(--border-color);
+    color: var(--text-muted);
+  }
+
+  .chart-body .legend-list {
+    display: none;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 10px;
+  }
+
+  .chart-body.legend-open .legend-list {
+    display: grid;
+  }
+
+  .chart-body .legend-item {
+    font-size: 11.5px;
+    min-width: 0;
   }
 
   .hint-mobile {
@@ -1173,5 +1219,9 @@ select {
     right: auto !important;
     width: 220px;
   }
+}
+
+.legend-toggle-btn {
+  display: none;
 }
 

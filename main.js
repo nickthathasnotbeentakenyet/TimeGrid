@@ -1826,6 +1826,7 @@ function renderStats() {
         <strong>${grandTotal}</strong>
       </div>
     </div>
+    <button type="button" class="legend-toggle-btn" aria-expanded="false">Показать легенду ▾</button>
     <div class="legend-list">${distLegend}</div>
   `;
 
@@ -1858,8 +1859,19 @@ function renderStats() {
 
   compBox.innerHTML = `
     <div class="columns-chart" style="width:${chartWidth}px;">${barsHTML}</div>
+    <button type="button" class="legend-toggle-btn" aria-expanded="false">Показать легенду ▾</button>
     <div class="legend-list">${compLegend}</div>
   `;
+
+  [distBox, compBox].forEach((box) => {
+    const btn = box.querySelector('.legend-toggle-btn');
+    btn?.addEventListener('click', () => {
+      const opened = box.classList.toggle('legend-open');
+      btn.setAttribute('aria-expanded', String(opened));
+      btn.textContent = opened ? 'Скрыть легенду ▴' : 'Показать легенду ▾';
+    });
+  });
+
 }
 
 
