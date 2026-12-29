@@ -9,19 +9,20 @@ const MAX_TASKS_PER_SLOT = 4;
 const MAX_CATEGORIES = 12;
 
 const COLOR_POOL = [
-  { id: 'blue',    name: 'Синий',      bgLight: '#EFF6FF', stroke: '#76B2FB' },
-  { id: 'emerald', name: 'Изумрудный', bgLight: '#ECFDF5', stroke: '#34D399' },
-  { id: 'coral',   name: 'Коралловый', bgLight: '#FFF1F2', stroke: '#F87171' },
-  { id: 'purple',  name: 'Сиреневый',  bgLight: '#F3E8FF', stroke: '#B59DFB' },
-  { id: 'amber',   name: 'Янтарный',   bgLight: '#FEFCE8', stroke: '#FBBF24' },
-  { id: 'orange',  name: 'Оранжевый',  bgLight: '#FFF7ED', stroke: '#FB923C' },
-  { id: 'cyan',    name: 'Голубой',    bgLight: '#ECFEFF', stroke: '#22D3EE' },
-  { id: 'pink',    name: 'Розовый',    bgLight: '#FADEEB', stroke: '#F472B6' },
-  { id: 'indigo',  name: 'Индиго',     bgLight: '#E0E7FF', stroke: '#818CF8' },
-  { id: 'teal',    name: 'Бирюзовый',  bgLight: '#D6EFF2', stroke: '#2DD4BF' },
-  { id: 'sage',    name: 'Шалфейный',  bgLight: '#E6EFE6', stroke: '#A3E635' },
-  { id: 'gray',    name: 'Серый',      bgLight: '#F1F5F9', stroke: '#94A3B8', systemOnly: true }
+  { id: 'blue',    name: 'Синий',      bgLight: '#DBEAFE', stroke: '#76B2FB' },
+  { id: 'emerald', name: 'Изумрудный', bgLight: '#D1FAE5', stroke: '#34D399' },
+  { id: 'coral',   name: 'Коралловый', bgLight: '#FFE4E6', stroke: '#F87171' },
+  { id: 'purple',  name: 'Сиреневый',  bgLight: '#EDE4FF', stroke: '#B59DFB' },
+  { id: 'amber',   name: 'Янтарный',   bgLight: '#FEF3C7', stroke: '#FBBF24' },
+  { id: 'orange',  name: 'Оранжевый',  bgLight: '#FFEDD5', stroke: '#FB923C' },
+  { id: 'cyan',    name: 'Голубой',    bgLight: '#CFFAFE', stroke: '#22D3EE' },
+  { id: 'pink',    name: 'Розовый',    bgLight: '#F9D5E8', stroke: '#F472B6' },
+  { id: 'indigo',  name: 'Индиго',     bgLight: '#D8E0FF', stroke: '#818CF8' },
+  { id: 'teal',    name: 'Бирюзовый',  bgLight: '#C8ECEF', stroke: '#2DD4BF' },
+  { id: 'sage',    name: 'Шалфейный',  bgLight: '#DCEAD9', stroke: '#A3E635' },
+  { id: 'gray',    name: 'Серый',      bgLight: '#E2E8F0', stroke: '#94A3B8', systemOnly: true }
 ];
+
 
 const DEFAULT_CATEGORIES = [
   { id: 'cat_work',     name: 'Работа',     colorId: 'blue',    isSystem: false },
@@ -461,7 +462,7 @@ function drawSimpleQR(canvas, text) {
   ctx.fillStyle = '#FFFFFF';
   ctx.fillRect(0, 0, size, size);
 
-  const modules = 33; // QR Version 3-L (до 53 байт)
+  const modules = 33; // QR Version 4-L (33x33, до 78 байт)
   const grid = Array.from({ length: modules }, () => Array(modules).fill(null));
 
   const placeFinder = (r, c) => {
@@ -484,11 +485,11 @@ function drawSimpleQR(canvas, text) {
   placeFinder(0, modules - 7);
   placeFinder(modules - 7, 0);
 
-  // Выравнивающий узор (Alignment pattern) на (24, 24) для Version 3
+  // Выравнивающий узор (Alignment pattern) на (26, 26) для Version 4
   for (let dr = -2; dr <= 2; dr++) {
     for (let dc = -2; dc <= 2; dc++) {
       const isBlack = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);
-      grid[24 + dr][24 + dc] = isBlack ? 1 : 0;
+      grid[26 + dr][26 + dc] = isBlack ? 1 : 0;
     }
   }
 
@@ -511,14 +512,14 @@ function drawSimpleQR(canvas, text) {
   }
   grid[modules - 8][8] = 1;
 
-  // Кодирование данных (Byte mode, 55 байт данных + 15 байт Рида-Соломона)
-  const bytes = new TextEncoder().encode(text.slice(0, 53));
+  // Кодирование данных для Version 4-L: 80 байт данных + 20 байт Рида-Соломона
+  const bytes = new TextEncoder().encode(text.slice(0, 78));
   const bits = '0,1,0,0'.split(',').map(Number);
   for (let i = 7; i >= 0; i--) bits.push((bytes.length >> i) & 1);
   bytes.forEach((b) => {
     for (let i = 7; i >= 0; i--) bits.push((b >> i) & 1);
   });
-  for (let i = 0; i < 4 && bits.length < 440; i++) bits.push(0);
+  for (let i = 0; i < 4 && bits.length < 640; i++) bits.push(0);
   while (bits.length % 8 !== 0) bits.push(0);
 
   const dataCodewords = [];
@@ -529,11 +530,11 @@ function drawSimpleQR(canvas, text) {
   }
   const padBytes = [0xEC, 0x11];
   let padIdx = 0;
-  while (dataCodewords.length < 55) {
+  while (dataCodewords.length < 80) {
     dataCodewords.push(padBytes[padIdx++ % 2]);
   }
 
-  // Арифметика поля Галуа GF(256) и генераторный полином степени 15
+  // Арифметика поля Галуа GF(256) и генераторный полином степени 20
   const gfExp = new Uint8Array(512);
   const gfLog = new Uint8Array(256);
   let x = 1;
@@ -546,8 +547,8 @@ function drawSimpleQR(canvas, text) {
   for (let i = 255; i < 512; i++) gfExp[i] = gfExp[i - 255];
   const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : gfExp[gfLog[a] + gfLog[b]]);
 
-  let gen = new Array(1).fill(1);
-  for (let i = 0; i < 15; i++) {
+  let gen = Array.of(1);
+  for (let i = 0; i < 20; i++) {
     const nextGen = new Array(gen.length + 1).fill(0);
     const factor = gfExp[i];
     for (let j = 0; j < gen.length; j++) {
@@ -557,8 +558,8 @@ function drawSimpleQR(canvas, text) {
     gen = nextGen;
   }
 
-  const msg = [...dataCodewords, ...new Array(15).fill(0)];
-  for (let i = 0; i < 55; i++) {
+  const msg = [...dataCodewords, ...new Array(20).fill(0)];
+  for (let i = 0; i < 80; i++) {
     const coef = msg[i];
     if (coef !== 0) {
       for (let j = 0; j < gen.length; j++) {
@@ -566,7 +567,7 @@ function drawSimpleQR(canvas, text) {
       }
     }
   }
-  const allCodewords = [...dataCodewords, ...msg.slice(55)];
+  const allCodewords = [...dataCodewords, ...msg.slice(80)];
 
   const finalBits = [];
   allCodewords.forEach((cw) => {
@@ -591,7 +592,7 @@ function drawSimpleQR(canvas, text) {
     upward = !upward;
   }
 
-  // Форматная информация: уровень коррекции L (01) + маска 0 (000) -> 111011111000100
+  // Форматная информация: ECC L (01) + маска 0 (000) -> 111011111000100
   const fmtBits = '1,1,1,0,1,1,1,1,1,0,0,0,1,0,0'.split(',').map(Number);
   const f1Rows = '8,8,8,8,8,8,8,8,7,5,4,3,2,1,0'.split(',').map(Number);
   const f1Cols = '0,1,2,3,4,5,7,8,8,8,8,8,8,8,8'.split(',').map(Number);
@@ -626,6 +627,7 @@ function drawSimpleQR(canvas, text) {
     }
   }
 }
+
 
 /* ==========================================================================
    СЕКЦИЯ 6: РЕНДЕР ЕДИНОГО РАСПИСАНИЯ (1–4 КАРТОЧКИ) И ПРОГРЕСС ДНЯ
