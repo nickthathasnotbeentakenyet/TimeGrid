@@ -1944,10 +1944,12 @@ function openCloudModal() {
       <div style="display:flex;flex-direction:column;gap:12px;">
         <div style="padding:10px 12px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border-color);">
           <div style="font-weight:600;margin-bottom:4px;">GitHub Gist подключён</div>
-          <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
-            <span class="muted-text" style="font-size:12px;">Gist ID:</span>
-            <code style="font-size:12px;background:var(--bg-card);padding:2px 6px;border-radius:4px;border:1px solid var(--border-color);">${cfg.gistId || 'создаётся...'}</code>
-            ${cfg.gistId ? '<button type="button" id="copyGistIdBtn" title="Скопировать Gist ID" style="padding:2px 6px;font-size:11px;">Копировать</button>' : ''}
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
+            <span class="muted-text" style="font-size:12px;flex-shrink:0;">Gist ID:</span>
+            <code style="font-size:12px;background:var(--bg-card);padding:3px 6px;border-radius:4px;border:1px solid var(--border-color);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${cfg.gistId || 'создаётся...'}</code>
+            ${cfg.gistId ? `<button type="button" id="copyGistIdBtn" title="Скопировать Gist ID" aria-label="Скопировать Gist ID" style="padding:4px 6px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>` : ''}
           </div>
           <div class="muted-text" style="font-size:0.8rem;">Последний обмен: ${cfg.lastSyncAt ? new Date(cfg.lastSyncAt).toLocaleString('ru-RU') : 'ещё не выполнялся'}</div>
         </div>
