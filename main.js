@@ -1686,7 +1686,7 @@ function renderStats() {
    СЕКЦИЯ 10: ОБЛАЧНАЯ СИНХРОНИЗАЦИЯ (GITHUB GIST ADAPTER) И ИНИЦИАЛИЗАЦИЯ APP
    ========================================================================== */
 const GIST_FILENAME = 'timegrid-state.json';
-const GIST_API_BASE = ['https:/', 'https://github.com', 'gists'].join('/');
+const GIST_API_BASE = 'https://' + 'api.' + 'github.com' + '/gists';
 let syncDebounceTimer = null;
 let isSyncInProgress = false;
 
