@@ -985,3 +985,78 @@ select {
 .color-picker-option.selected {
   background: var(--bg-subtle);
 }
+
+/* Иконка категории в пилюле: на десктопе скрыта, на мобильном заменяет текст */
+.tag-pill-icon {
+  display: none;
+}
+
+/* Компактный пикер иконок в настройках */
+.icon-picker-btn {
+  width: auto !important;
+  padding: 5px 6px !important;
+  gap: 3px !important;
+}
+
+.icon-picker-menu {
+  width: 210px !important;
+  grid-template-columns: repeat(5, 1fr) !important;
+}
+
+.icon-picker-opt {
+  justify-content: center;
+  padding: 7px !important;
+}
+
+/* Нормальный перенос слов в карточках задач без разрыва по буквам */
+.task-title {
+  overflow-wrap: break-word;
+  word-break: normal !important;
+}
+
+@media (max-width: 540px) {
+  .hint-inline {
+    display: none;
+  }
+
+  .slot-time {
+    width: 66px;
+    padding-left: 16px;
+  }
+
+  .now-dot {
+    left: 6px;
+  }
+
+  /* В карточках на мобильном показываем только цветную иконку категории */
+  .tag-pill {
+    padding: 3px 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tag-pill-text {
+    display: none;
+  }
+
+  .tag-pill-icon {
+    display: block;
+  }
+
+  /* В модалке настроек сжимаем кнопку цвета до кружка, отдавая ширину названию категории */
+  #settingsModal .color-picker-btn:not(.icon-picker-btn) {
+    width: auto;
+    padding: 5px 7px;
+  }
+
+  #settingsModal .color-picker-val > span:not(.cp-dot) {
+    display: none;
+  }
+
+  .color-picker-menu {
+    right: 0;
+    left: auto;
+    max-width: calc(100vw - 44px);
+  }
+}
