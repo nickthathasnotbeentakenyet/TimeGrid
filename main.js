@@ -756,6 +756,14 @@ function renderSchedule() {
 
     const slot = document.createElement('div');
     const tasks = getSlotTasks(currentDateStr, h);
+    label.title = 'Добавить задачу в этот час';
+    label.addEventListener('click', () => {
+      if (tasks.length >= MAX_TASKS_PER_SLOT) {
+        showToast('В этом часе уже максимум 4 задачи');
+        return;
+      }
+      openInlineSlotAdder(slot, h);
+    });
     slot.className = `hour-slot drop-zone${tasks.length === 0 ? ' is-empty' : ''}`;
     slot.dataset.zone = 'slot';
     slot.dataset.hour = String(h);
