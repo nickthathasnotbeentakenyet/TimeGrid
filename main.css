@@ -1008,9 +1008,9 @@ select {
   padding: 7px !important;
 }
 
-/* Нормальный перенос слов в карточках задач без разрыва по буквам */
+/* Нормальный перенос слов в карточках задач */
 .task-title {
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   word-break: normal !important;
 }
 
@@ -1019,18 +1019,58 @@ select {
     display: none;
   }
 
+  /* Компактная колонка времени без лишнего пустого места */
   .slot-time {
-    width: 66px;
-    padding-left: 16px;
+    width: 54px;
+    padding-left: 11px;
+    font-size: 11px;
   }
 
   .now-dot {
-    left: 6px;
+    left: 4px;
+    width: 5px;
+    height: 5px;
   }
 
-  /* В карточках на мобильном показываем только цветную иконку категории */
+  .hour-slot,
+  .task-card {
+    min-width: 0;
+  }
+
+  .slot-add-mini {
+    width: 22px;
+    padding: 0;
+  }
+
+  /* Карточка на мобильном: длинный текст во всю ширину, кнопки в конце справа */
+  .task-card {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    padding: 5px 7px;
+  }
+
+  .task-card > div:first-child {
+    flex: 1 1 160px;
+    min-width: 0;
+  }
+
+  .task-card > div:last-child {
+    margin-left: auto;
+    gap: 4px !important;
+  }
+
+  .task-title {
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+
+  /* Убираем широкую капсулу: оставляем только компактную цветную иконку у правого края */
   .tag-pill {
-    padding: 3px 5px;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 2px !important;
+    min-width: 0 !important;
+    width: auto !important;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1042,9 +1082,11 @@ select {
 
   .tag-pill-icon {
     display: block;
+    width: 14px;
+    height: 14px;
   }
 
-  /* В модалке настроек сжимаем кнопку цвета до кружка, отдавая ширину названию категории */
+  /* В модалке настроек сжимаем правые элементы, отдавая максимум ширины названию категории */
   #settingsModal .color-picker-btn:not(.icon-picker-btn) {
     width: auto;
     padding: 5px 7px;
@@ -1052,6 +1094,15 @@ select {
 
   #settingsModal .color-picker-val > span:not(.cp-dot) {
     display: none;
+  }
+
+  #settingsModal .cat-right-cell {
+    width: auto !important;
+  }
+
+  #settingsModal .cat-add-btn {
+    width: auto !important;
+    padding: 5px 8px !important;
   }
 
   .color-picker-menu {
