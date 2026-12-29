@@ -1016,17 +1016,28 @@ select {
 
 .hint-mobile { display: none; } .slot-time { cursor: pointer; }
 
+
+.legend-toggle-btn {
+  display: none;
+}
+
+
 @media (max-width: 540px) {
   .hint-desktop { display: none; }
   
   .main-title-bar {
+    display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 10px;
+    margin-bottom: 10px;
   }
 
-  .main-title-bar h3 {
-    margin: 0;
+  .main-title-bar > h3 {
+    margin: 0 !important;
+    line-height: 1.2;
   }
+
 
   /* Мобильная статистика: график по центру + спойлер легенды в 2 колонки */
   .chart-body {
@@ -1219,9 +1230,5 @@ select {
     right: auto !important;
     width: 220px;
   }
-}
-
-.legend-toggle-btn {
-  display: none;
 }
 
