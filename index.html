@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#F6F5F0" id="metaThemeColor" />
+  <title>TimeGrid — Планер дня</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./main.css" />
+</head>
+<body>
+
+  <!-- ======================================================================
+       [01] ВЕРХНЯЯ СКВОЗНАЯ ПОЛОСА ПРОГРЕССА
+       ====================================================================== -->
+  <div class="top-progress-wrapper">
+    <div class="top-progress-track">
+      <div class="top-progress-fill" id="dayProgressFill"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       [02] ПАНЕЛЬ ДАТЫ, ПРОГРЕССА И МЕНЮ «НАСТРОЙКИ»
+       ====================================================================== -->
+  <header class="box header-bar">
+    <div class="date-controls">
+      <input type="date" id="datePicker" aria-label="Выбор даты" />
+      <button type="button" id="prevDayBtn" title="Предыдущий день">&lt;</button>
+      <button type="button" id="todayBtn">Сегодня</button>
+      <button type="button" id="nextDayBtn" title="Следующий день">&gt;</button>
+      <span class="date-title" id="scheduleDateTitle"></span>
+    </div>
+
+    <div class="header-right">
+      <!-- Переключатель темы -->
+      <button type="button" class="theme-btn" id="themeToggleBtn" title="Сменить тему" aria-label="Сменить тему">
+        <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+      </button>
+
+      <!-- Выпадающее меню «Настройки» с индикатором облака -->
+      <div class="backup-menu" id="dataDropdown">
+        <button type="button" class="backup-summary" id="dataMenuBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Настройки</span>
+          <span class="sync-dot" id="headerSyncDot" title="Облако не подключено"></span>
+        </button>
+
+        <div class="backup-dropdown" id="dataDropdownMenu">
+          <button type="button" class="menu-item-btn" id="openSettingsBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+            </svg>
+            <span>Сетка и категории</span>
+          </button>
+
+          <button type="button" class="menu-item-btn" id="openCloudBtn">
+            <svg id="cloudMenuIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F87171" stroke-width="2">
+              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+            </svg>
+            <span id="syncStatusText">Облако не подключено</span>
+          </button>
+
+          <div class="menu-divider"></div>
+
+          <button type="button" class="menu-item-btn" id="exportJsonBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Скачать бэкап (.json)</span>
+          </button>
+
+          <button type="button" class="menu-item-btn" id="importJsonBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Загрузить из файла</span>
+          </button>
+          <input type="file" id="importFileInput" accept=".json,application/json" hidden />
+
+          <div class="menu-divider"></div>
+
+          <button type="button" class="menu-item-btn" id="openQrModalBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>Поделиться (QR)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Бейдж прогресса дня -->
+      <div class="progress-badge">
+        Прогресс дня: <strong id="dayProgressText">0% (0/0 задач)</strong>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       [03] ГОРИЗОНТАЛЬНАЯ СТАТИСТИКА ЗА МЕСЯЦ (БАЛАНС СФЕР + ПРОГРЕСС)
+       ====================================================================== -->
+  <section class="stats-row" aria-label="Статистика за месяц">
+    <div class="box chart-box">
+      <h3>Баланс сфер (<span class="stats-month-label" id="statsMonthLabel1"></span>)</h3>
+      <div class="chart-body" id="chartDistribution"></div>
+    </div>
+
+    <div class="box chart-box">
+      <h3>Прогресс выполнения (<span class="stats-month-label" id="statsMonthLabel2"></span>)</h3>
+      <div class="chart-body" id="chartCompletion"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       [04] ОСНОВНАЯ РАБОЧАЯ ОБЛАСТЬ (РАСПИСАНИЕ ДНЯ + ПРАВАЯ КОЛОНКА)
+       ====================================================================== -->
+  <main class="row">
+    <!-- Левая широкая колонка: Единое расписание дня -->
+    <section class="box col-main">
+      <div class="main-title-bar">
+        <h3>Расписание дня</h3>
+        <span class="hint-inline">1–4 задачи в час • Ctrl+C / Ctrl+V</span>
+      </div>
+
+      <div class="slots-header">
+        <div class="slots-header-time">Время</div>
+        <div class="slots-header-col">План на день</div>
+      </div>
+
+      <div id="scheduleGrid"></div>
+    </section>
+
+    <!-- Правая колонка: Заметки дня + Ежедневные шаблоны + Бэклог -->
+    <aside class="col-side">
+      <div class="box">
+        <h3>Заметки дня</h3>
+        <textarea id="dayNotesInput" placeholder="Заметки на выбранный день..."></textarea>
+      </div>
+
+      <div class="box">
+        <h3>Ежедневные шаблоны</h3>
+        <form class="add-form" id="templateAddForm">
+          <input type="text" id="templateInput" placeholder="Новая задача" required />
+          <div id="templateCatPicker"></div>
+          <button type="submit">+</button>
+        </form>
+        <div class="drop-zone side-drop-zone" id="templatesList" data-zone="templates"></div>
+      </div>
+
+      <div class="box">
+        <h3>Отложенные задачи</h3>
+        <form class="add-form" id="backlogAddForm">
+          <input type="text" id="backlogInput" placeholder="Новая отложенная задача..." required />
+          <div id="backlogCatPicker"></div>
+          <button type="submit">+</button>
+        </form>
+        <div class="drop-zone side-drop-zone" id="backlogList" data-zone="backlog"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ======================================================================
+       [05] МОДАЛЬНЫЕ ОКНА И УВЕДОМЛЕНИЯ
+       ====================================================================== -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-dialog" id="settingsModal" hidden>
+      <div class="modal-header">
+        <h3>Сетка часов и категории</h3>
+        <button type="button" class="del-btn" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body" id="settingsModalBody"></div>
+    </div>
+
+    <div class="modal-dialog modal-sm" id="hourPickerModal" hidden>
+      <div class="modal-header">
+        <h3>Назначить время</h3>
+        <button type="button" class="del-btn" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body" id="hourPickerBody"></div>
+    </div>
+
+    <div class="modal-dialog modal-sm" id="cloudModal" hidden>
+      <div class="modal-header">
+        <h3>Облачная синхронизация</h3>
+        <button type="button" class="del-btn" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body" id="cloudModalBody"></div>
+    </div>
+
+    <div class="modal-dialog modal-sm" id="qrModal" hidden>
+      <div class="modal-header">
+        <h3>Поделиться TimeGrid</h3>
+        <button type="button" class="del-btn" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body qr-modal-body">
+        <p class="muted-text">Отсканируйте камерой телефона, чтобы открыть планер на другом устройстве:</p>
+        <div class="qr-wrapper">
+          <canvas id="qrCanvas" width="200" height="200"></canvas>
+        </div>
+        <div class="qr-actions">
+          <button type="button" id="copyShareUrlBtn">Скопировать ссылку</button>
+          <button type="button" class="primary-btn" id="nativeShareBtn" hidden>Поделиться...</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="./main.js"></script>
+</body>
+</html>
