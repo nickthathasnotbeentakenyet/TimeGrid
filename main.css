@@ -1018,7 +1018,17 @@ select {
 
 @media (max-width: 540px) {
   .hint-desktop { display: none; }
-  .hint-mobile { display: inline; font-size: 11px; }
+  .main-title-bar {
+  gap: 10px;
+  }
+
+  .hint-mobile {
+    display: inline-block;
+    font-size: 11px;
+    line-height: 1.25;
+    text-align: right;
+    max-width: 155px;
+  }
 
   .slot-add-mini {
     display: none !important;
@@ -1145,10 +1155,23 @@ select {
     max-width: calc(100vw - 44px);
   }
 
-  /* Меню выбора иконок раскрываем вправо, чтобы не вылезало за левый край экрана */
+  /* Меню выбора иконок по центру модалки настроек */
   .icon-picker-menu {
-    left: -48px !important;
+    left: -76px !important;
     right: auto !important;
+  }
+
+  #addCategoryBox .icon-picker-menu {
+    left: -36px !important;
+    right: auto !important;
+  }
+
+  /* Пикер категории внутри формы в сетке раскрываем от левого края вправо */
+  .inline-slot-form .color-picker-menu,
+  .task-card form .color-picker-menu {
+    left: 0 !important;
+    right: auto !important;
+    width: 220px;
   }
 }
 
