@@ -16,11 +16,11 @@
 --track-bg: #E3DFD7;
 --shadow-box: 0 2px 6px rgba(43, 45, 56, 0.03);
 --shadow-modal: 0 10px 28px rgba(43, 45, 56, 0.14);
-  /* Деликатные оттенки времени суток (Light) */
-  --tod-night: #ECE9E2;
-  --tod-morning: rgba(251, 191, 36, 0.045);
-  --tod-day: transparent;
-  --tod-evening: #F3F1EC;
+  /* Полоски времени суток слева от часов (Light) */
+  --tod-night: #94A3B8;
+  --tod-morning: #FBBF24;
+  --tod-day: #7DD3FC;
+  --tod-evening: #A8A29E;
 }
 [data-theme="dark"] {
 --bg-page: #16181D;
@@ -37,11 +37,11 @@
 --track-bg: #252A34;
 --shadow-box: 0 2px 8px rgba(0, 0, 0, 0.25);
 --shadow-modal: 0 12px 32px rgba(0, 0, 0, 0.5);
-/* Деликатные оттенки времени суток (Dark) */
---tod-night: rgba(0, 0, 0, 0.24);
---tod-morning: rgba(251, 191, 36, 0.03);
---tod-day: transparent;
---tod-evening: rgba(0, 0, 0, 0.16);
+  /* Полоски времени суток слева от часов (Dark) */
+  --tod-night: #64748B;
+  --tod-morning: #D97706;
+  --tod-day: #0284C7;
+  --tod-evening: #78716C;
 }
 
 * {
@@ -498,17 +498,12 @@ color: #F87171;
   border-bottom: none;
 }
 
-/* Деликатные оттенки времени суток */
-.slot-row[data-tod="night"]   { background-color: var(--tod-night); }
-.slot-row[data-tod="morning"] { background-color: var(--tod-morning); }
-.slot-row[data-tod="day"]     { background-color: var(--tod-day); }
-.slot-row[data-tod="evening"] { background-color: var(--tod-evening); }
-
+/* Вертикальная полоска времени суток слева от часов */
 .slot-time {
   position: relative;
-  width: 68px;
+  width: 78px;
   flex-shrink: 0;
-  padding-left: 12px;
+  padding-left: 22px;
   font-size: 12px;
   font-weight: 700;
   color: var(--text-muted);
@@ -516,19 +511,52 @@ color: #F87171;
   align-items: center;
 }
 
+.slot-time::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -4px;
+  bottom: -4px;
+  width: 3px;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.slot-row:first-child .slot-time::before {
+  top: 2px;
+  border-top-left-radius: 999px;
+  border-top-right-radius: 999px;
+}
+
+.slot-row:last-child .slot-time::before {
+  bottom: 2px;
+  border-bottom-left-radius: 999px;
+  border-bottom-right-radius: 999px;
+}
+
+
+.slot-row[data-tod="night"] .slot-time::before   { background-color: var(--tod-night); }
+.slot-row[data-tod="morning"] .slot-time::before { background-color: var(--tod-morning); }
+.slot-row[data-tod="day"] .slot-time::before     { background-color: var(--tod-day); }
+.slot-row[data-tod="evening"] .slot-time::before { background-color: var(--tod-evening); }
+
 .slot-row.is-current-slot .slot-time {
   color: var(--text-main);
 }
 
 .now-dot {
   position: absolute;
-  left: 1px;
-  width: 7px;
-  height: 7px;
+  left: 8px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background-color: #76B2FB;
-  box-shadow: 0 0 0 3px rgba(118, 178, 251, 0.25);
+  box-shadow: 0 0 0 2px rgba(118, 178, 251, 0.25);
 }
+.slot-row[data-tod="night"] .now-dot   { background-color: var(--tod-night); box-shadow: 0 0 0 2px color-mix(in srgb, var(--tod-night) 28%, transparent); }
+.slot-row[data-tod="morning"] .now-dot { background-color: var(--tod-morning); box-shadow: 0 0 0 2px color-mix(in srgb, var(--tod-morning) 28%, transparent); }
+.slot-row[data-tod="day"] .now-dot     { background-color: var(--tod-day); box-shadow: 0 0 0 2px color-mix(in srgb, var(--tod-day) 28%, transparent); }
+.slot-row[data-tod="evening"] .now-dot { background-color: var(--tod-evening); box-shadow: 0 0 0 2px color-mix(in srgb, var(--tod-evening) 28%, transparent); }
 
 /* Контейнер внутри часового слота (1..4 карточки) */
 .hour-slot {
