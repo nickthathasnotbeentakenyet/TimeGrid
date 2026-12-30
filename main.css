@@ -1224,12 +1224,12 @@ select {
 
   /* Меню выбора иконок по центру модалки настроек */
   .icon-picker-menu {
-    left: -76px !important;
+    left: -116px !important;
     right: auto !important;
   }
 
   #addCategoryBox .icon-picker-menu {
-    left: -36px !important;
+    left: -68px !important;
     right: auto !important;
   }
 
