@@ -999,20 +999,19 @@ select {
 }
 
 .icon-picker-menu {
-  width: 210px !important;
-  grid-template-columns: repeat(5, 1fr) !important;
-}
-
-.icon-picker-menu {
-  grid-template-columns: repeat(6, 1fr);
-  width: 228px;
-  gap: 4px;
+  width: 236px !important;
+  max-width: calc(100vw - 32px) !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 3px;
+  padding: 5px;
 }
 
 .icon-picker-opt {
   justify-content: center;
-  padding: 5px !important;
+  padding: 4px !important;
+  min-width: 0;
 }
+
 
 .icon-picker-img {
   display: block;
