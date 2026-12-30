@@ -24,41 +24,43 @@ const COLOR_POOL = [
 ];
 
 const ICON_POOL = Array.of(
-  { id: 'briefcase',     name: 'Работа',        file: 'icons/briefcase.svg' },
-  { id: 'briefcase_2',   name: 'Работа 2',      file: 'icons/briefcase_2.svg' },
-  { id: 'home',          name: 'Дом',           file: 'icons/home.svg' },
-  { id: 'bolt',          name: 'Активность',    file: 'icons/thunderbolt.svg' },
-  { id: 'bolt_2',        name: 'Активность 2',  file: 'icons/thunderbolt_2.svg' },
-  { id: 'coffee',        name: 'Отдых',         file: 'icons/coffee.svg' },
-  { id: 'coffee_2',      name: 'Отдых 2',       file: 'icons/coffee_2.svg' },
-  { id: 'book',          name: 'Учёба',         file: 'icons/book.svg' },
-  { id: 'heart',         name: 'Здоровье',      file: 'icons/medicine.svg' },
-  { id: 'medicine_2',    name: 'Здоровье 2',    file: 'icons/medicine_2.svg' },
-  { id: 'wallet',        name: 'Финансы',       file: 'icons/money.svg' },
-  { id: 'cart',          name: 'Покупки',       file: 'icons/cart.svg' },
-  { id: 'cart_2',        name: 'Покупки 2',     file: 'icons/cart_2.svg' },
-  { id: 'code',          name: 'Компьютер',     file: 'icons/computer.svg' },
-  { id: 'programming',   name: 'Код',           file: 'icons/programming.svg' },
-  { id: 'car',           name: 'Дорога',        file: 'icons/car.svg' },
-  { id: 'users',         name: 'Семья',         file: 'icons/family.svg' },
-  { id: 'phone',         name: 'Звонки',        file: 'icons/phone.svg' },
-  { id: 'phone_2',       name: 'Звонки 2',      file: 'icons/phone_2.svg' },
-  { id: 'utensils',      name: 'Еда',           file: 'icons/food.svg' },
-  { id: 'food_2',        name: 'Еда 2',         file: 'icons/food_2.svg' },
-  { id: 'music',         name: 'Хобби',         file: 'icons/music.svg' },
-  { id: 'sun',           name: 'Прогулка',      file: 'icons/sun.svg' },
-  { id: 'palmtree',      name: 'Отпуск',        file: 'icons/palmtree.svg' },
-  { id: 'sparkles',      name: 'Важное',        file: 'icons/important.svg' },
-  { id: 'important_2',   name: 'Важное 2',      file: 'icons/important_2.svg' },
-  { id: 'wrench',        name: 'Дела',          file: 'icons/tools.svg' },
-  { id: 'plane',         name: 'Поездки',       file: 'icons/plane.svg' },
-  { id: 'palette',       name: 'Творчество',    file: 'icons/palette.svg' },
-  { id: 'palette_2',     name: 'Творчество 2',  file: 'icons/palette_2.svg' },
-  { id: 'calendar',      name: 'Календарь',     file: 'icons/calendar.svg' },
-  { id: 'notebook',      name: 'Заметки',       file: 'icons/notebook.svg' },
-  { id: 'tv',            name: 'Кино и ТВ',     file: 'icons/tv.svg' },
-  { id: 'other',         name: 'Разное',        file: 'icons/other.svg' },
-  { id: 'folder',        name: 'Другое',        file: 'icons/folder.svg' }
+  { id: 'briefcase',   name: 'Работа',      file: 'icons/briefcase.svg' },
+  { id: 'home',        name: 'Дом',         file: 'icons/home.svg' },
+  { id: 'bolt',        name: 'Активность',  file: 'icons/thunderbolt.svg' },
+  { id: 'coffee',      name: 'Отдых',       file: 'icons/coffee.svg' },
+  { id: 'book',        name: 'Учёба',       file: 'icons/book.svg' },
+  { id: 'heart',       name: 'Здоровье',    file: 'icons/medicine.svg' },
+  { id: 'medicine_2',  name: 'Лекарства',   file: 'icons/medicine_2.svg' },
+  { id: 'wallet',      name: 'Финансы',     file: 'icons/money.svg' },
+  { id: 'cart',        name: 'Покупки',     file: 'icons/cart.svg' },
+  { id: 'code',        name: 'Компьютер',   file: 'icons/computer.svg' },
+  { id: 'programming', name: 'Код',         file: 'icons/programming.svg' },
+  { id: 'car',         name: 'Дорога',      file: 'icons/car.svg' },
+  { id: 'bike',        name: 'Велосипед',   file: 'icons/bike.svg' },
+  { id: 'users',       name: 'Семья',       file: 'icons/family.svg' },
+  { id: 'chat',        name: 'Встречи',     file: 'icons/chat.svg' },
+  { id: 'phone',       name: 'Звонки',      file: 'icons/phone.svg' },
+  { id: 'phone_2',     name: 'Связь',       file: 'icons/phone_2.svg' },
+  { id: 'utensils',    name: 'Еда',         file: 'icons/food.svg' },
+  { id: 'dumbbell',    name: 'Спорт',       file: 'icons/dumbbell.svg' },
+  { id: 'shower',      name: 'Уход',        file: 'icons/shower.svg' },
+  { id: 'broom',       name: 'Уборка',      file: 'icons/broom.svg' },
+  { id: 'flower',      name: 'Растения',    file: 'icons/flower.svg' },
+  { id: 'pet',         name: 'Питомцы',     file: 'icons/pet.svg' },
+  { id: 'music',       name: 'Хобби',       file: 'icons/music.svg' },
+  { id: 'game',        name: 'Игры',        file: 'icons/game.svg' },
+  { id: 'tv',          name: 'Кино и ТВ',   file: 'icons/tv.svg' },
+  { id: 'sun',         name: 'Прогулка',    file: 'icons/sun.svg' },
+  { id: 'moon',        name: 'Сон',         file: 'icons/moon.svg' },
+  { id: 'palmtree',    name: 'Отпуск',      file: 'icons/palmtree.svg' },
+  { id: 'plane',       name: 'Поездки',     file: 'icons/plane.svg' },
+  { id: 'sparkles',    name: 'Важное',      file: 'icons/important.svg' },
+  { id: 'gift',        name: 'Подарки',     file: 'icons/gift.svg' },
+  { id: 'wrench',      name: 'Дела',        file: 'icons/tools.svg' },
+  { id: 'palette',     name: 'Творчество',  file: 'icons/palette.svg' },
+  { id: 'calendar',    name: 'Календарь',   file: 'icons/calendar.svg' },
+  { id: 'notebook',    name: 'Заметки',     file: 'icons/notebook.svg' },
+  { id: 'folder',      name: 'Другое',      file: 'icons/folder.svg' }
 );
 
 
@@ -1551,7 +1553,7 @@ function createIconPicker({ selectedId, disabled = false, onChange }) {
     `;
   };
 
-  ICON_POOL.forEach((ic) => {
+  ICON_POOL.filter((ic) => ic.id !== 'folder').forEach((ic) => {
     const opt = document.createElement('button');
     opt.type = 'button';
     opt.className = `color-picker-option icon-picker-opt${ic.id === currentId ? ' selected' : ''}`;

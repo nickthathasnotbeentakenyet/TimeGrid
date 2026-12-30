@@ -1004,8 +1004,8 @@ select {
 }
 
 .icon-picker-menu {
-  grid-template-columns: repeat(7, 1fr);
-  width: 248px;
+  grid-template-columns: repeat(6, 1fr);
+  width: 228px;
   gap: 4px;
 }
 
