@@ -1837,6 +1837,8 @@ function renderStats() {
     `;
   }).join('');
 
+  const legendColsClass = db.categories.length >= 6 ? ' is-two-cols' : '';
+
   distBox.innerHTML = `
     <div class="donut-chart" style="background:${donutBg};">
       <div class="donut-hole">
@@ -1878,7 +1880,7 @@ function renderStats() {
   compBox.innerHTML = `
     <div class="columns-chart" style="width:${chartWidth}px;">${barsHTML}</div>
     <button type="button" class="legend-toggle-btn" aria-expanded="false">Показать легенду ▾</button>
-    <div class="legend-list">${compLegend}</div>
+    <div class="legend-list${legendColsClass}">${compLegend}</div>
   `;
 
   [distBox, compBox].forEach((box) => {

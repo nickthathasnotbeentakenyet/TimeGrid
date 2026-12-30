@@ -404,8 +404,9 @@ color: #F87171;
 .legend-list {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 3px 12px;
+  gap: 3px 10px;
   font-size: 11px;
+  min-width: 0;
 }
 
 .legend-list.is-two-cols {
@@ -415,7 +416,14 @@ color: #F87171;
 .legend-item {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
+  min-width: 0;
+}
+
+.legend-item > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .legend-dot {
@@ -952,7 +960,7 @@ select {
   border-radius: 8px;
   box-shadow: var(--shadow-modal);
   display: none;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 3px;
   z-index: 220;
 }
@@ -969,16 +977,24 @@ select {
 .color-picker-option {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   width: 100%;
-  padding: 5px 8px;
+  min-width: 0;
+  padding: 5px 7px;
   border: none;
   border-radius: 5px;
   background: transparent;
   text-align: left;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--text-main);
+  overflow: hidden;
+}
+
+.color-picker-option > span:not(.cp-dot) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .color-picker-option:hover,
@@ -1173,7 +1189,7 @@ select {
     width: 100%;
   }
 
-  /* Убираем широкую капсулу: оставляем только компактную цветную иконку у правого края */
+  /* По умолчанию на мобильном скрываем текст капсулы и показываем иконку */
   .tag-pill {
     background: transparent !important;
     border: none !important;
@@ -1196,6 +1212,29 @@ select {
     object-fit: contain;
     flex-shrink: 0;
   }
+
+  /* В ежедневных шаблонах возвращаем цветную текстовую капсулу */
+  #templatesList .tag-pill {
+    background-color: rgba(255, 255, 255, 0.92) !important;
+    border: 1px solid rgba(43, 45, 56, 0.14) !important;
+    padding: 1px 7px !important;
+    min-width: 68px !important;
+    display: inline-block;
+  }
+
+  [data-theme="dark"] #templatesList .tag-pill {
+    background-color: color-mix(in srgb, var(--card-stroke) 15%, transparent) !important;
+    border-color: transparent !important;
+  }
+
+  #templatesList .tag-pill-text {
+    display: inline;
+  }
+
+  #templatesList .tag-pill-icon {
+    display: none;
+  }
+
 
   /* В модалке настроек сжимаем правые элементы, отдавая максимум ширины названию категории */
   #settingsModal .color-picker-btn:not(.icon-picker-btn) {
@@ -1233,12 +1272,47 @@ select {
     right: auto !important;
   }
 
-  /* Пикер категории внутри формы в сетке раскрываем от левого края вправо */
+  /* Пикер категории внутри формы в сетке и списках: не обрезается по краям экрана */
   .inline-slot-form .color-picker-menu,
   .task-card form .color-picker-menu {
     left: 0 !important;
     right: auto !important;
-    width: 220px;
+    width: min(260px, calc(100vw - 44px)) !important;
   }
+    /* Фикс кнопки смены темы (всегда ровный круг) и бейджа прогресса в одну строку */
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .theme-btn {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    flex-shrink: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .backup-summary {
+    flex-shrink: 0;
+    padding: 5px 8px;
+  }
+
+  .progress-badge {
+    margin-left: auto;
+    font-size: 11px;
+    padding: 5px 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
 }
 
