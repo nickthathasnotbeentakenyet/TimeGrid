@@ -1003,9 +1003,21 @@ select {
   grid-template-columns: repeat(5, 1fr) !important;
 }
 
+.icon-picker-menu {
+  grid-template-columns: repeat(7, 1fr);
+  width: 248px;
+  gap: 4px;
+}
+
 .icon-picker-opt {
   justify-content: center;
-  padding: 7px !important;
+  padding: 5px !important;
+}
+
+.icon-picker-img {
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
 }
 
 /* Нормальный перенос слов в карточках задач */
@@ -1180,8 +1192,10 @@ select {
 
   .tag-pill-icon {
     display: block;
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    flex-shrink: 0;
   }
 
   /* В модалке настроек сжимаем правые элементы, отдавая максимум ширины названию категории */

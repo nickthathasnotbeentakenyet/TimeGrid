@@ -23,28 +23,44 @@ const COLOR_POOL = [
   { id: 'gray',    name: 'Серый',      bgLight: '#E2E8F0', stroke: '#94A3B8', systemOnly: true }
 ];
 
-const ICON_POOL = [
-  { id: 'briefcase', name: 'Работа',     svg: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>' },
-  { id: 'home',      name: 'Дом',        svg: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>' },
-  { id: 'bolt',      name: 'Активность', svg: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>' },
-  { id: 'coffee',    name: 'Отдых',      svg: '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>' },
-  { id: 'book',      name: 'Учёба',      svg: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' },
-  { id: 'heart',     name: 'Здоровье',   svg: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>' },
-  { id: 'wallet',    name: 'Финансы',    svg: '<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>' },
-  { id: 'cart',      name: 'Покупки',    svg: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>' },
-  { id: 'code',      name: 'Проекты',    svg: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>' },
-  { id: 'car',       name: 'Дорога',     svg: '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>' },
-  { id: 'users',     name: 'Семья',      svg: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>' },
-  { id: 'phone',     name: 'Звонки',     svg: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>' },
-  { id: 'utensils',  name: 'Еда',        svg: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>' },
-  { id: 'music',     name: 'Хобби',      svg: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>' },
-  { id: 'sun',       name: 'Прогулка',   svg: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>' },
-  { id: 'sparkles',  name: 'Важное',     svg: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>' },
-  { id: 'wrench',    name: 'Дела',       svg: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>' },
-  { id: 'plane',     name: 'Поездки',    svg: '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>' },
-  { id: 'palette',   name: 'Творчество', svg: '<circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>' },
-  { id: 'folder',    name: 'Другое',     svg: '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>' }
-];
+const ICON_POOL = Array.of(
+  { id: 'briefcase',     name: 'Работа',        file: 'icons/briefcase.svg' },
+  { id: 'briefcase_2',   name: 'Работа 2',      file: 'icons/briefcase_2.svg' },
+  { id: 'home',          name: 'Дом',           file: 'icons/home.svg' },
+  { id: 'bolt',          name: 'Активность',    file: 'icons/thunderbolt.svg' },
+  { id: 'bolt_2',        name: 'Активность 2',  file: 'icons/thunderbolt_2.svg' },
+  { id: 'coffee',        name: 'Отдых',         file: 'icons/coffee.svg' },
+  { id: 'coffee_2',      name: 'Отдых 2',       file: 'icons/coffee_2.svg' },
+  { id: 'book',          name: 'Учёба',         file: 'icons/book.svg' },
+  { id: 'heart',         name: 'Здоровье',      file: 'icons/medicine.svg' },
+  { id: 'medicine_2',    name: 'Здоровье 2',    file: 'icons/medicine_2.svg' },
+  { id: 'wallet',        name: 'Финансы',       file: 'icons/money.svg' },
+  { id: 'cart',          name: 'Покупки',       file: 'icons/cart.svg' },
+  { id: 'cart_2',        name: 'Покупки 2',     file: 'icons/cart_2.svg' },
+  { id: 'code',          name: 'Компьютер',     file: 'icons/computer.svg' },
+  { id: 'programming',   name: 'Код',           file: 'icons/programming.svg' },
+  { id: 'car',           name: 'Дорога',        file: 'icons/car.svg' },
+  { id: 'users',         name: 'Семья',         file: 'icons/family.svg' },
+  { id: 'phone',         name: 'Звонки',        file: 'icons/phone.svg' },
+  { id: 'phone_2',       name: 'Звонки 2',      file: 'icons/phone_2.svg' },
+  { id: 'utensils',      name: 'Еда',           file: 'icons/food.svg' },
+  { id: 'food_2',        name: 'Еда 2',         file: 'icons/food_2.svg' },
+  { id: 'music',         name: 'Хобби',         file: 'icons/music.svg' },
+  { id: 'sun',           name: 'Прогулка',      file: 'icons/sun.svg' },
+  { id: 'palmtree',      name: 'Отпуск',        file: 'icons/palmtree.svg' },
+  { id: 'sparkles',      name: 'Важное',        file: 'icons/important.svg' },
+  { id: 'important_2',   name: 'Важное 2',      file: 'icons/important_2.svg' },
+  { id: 'wrench',        name: 'Дела',          file: 'icons/tools.svg' },
+  { id: 'plane',         name: 'Поездки',       file: 'icons/plane.svg' },
+  { id: 'palette',       name: 'Творчество',    file: 'icons/palette.svg' },
+  { id: 'palette_2',     name: 'Творчество 2',  file: 'icons/palette_2.svg' },
+  { id: 'calendar',      name: 'Календарь',     file: 'icons/calendar.svg' },
+  { id: 'notebook',      name: 'Заметки',       file: 'icons/notebook.svg' },
+  { id: 'tv',            name: 'Кино и ТВ',     file: 'icons/tv.svg' },
+  { id: 'other',         name: 'Разное',        file: 'icons/other.svg' },
+  { id: 'folder',        name: 'Другое',        file: 'icons/folder.svg' }
+);
+
 
 const DEFAULT_CATEGORIES = [
   { id: 'cat_work',     name: 'Работа',     colorId: 'blue',    iconId: 'briefcase', isSystem: false },
@@ -104,7 +120,7 @@ function renderCategoryPill(cat, color) {
   pill.title = cat.name;
   pill.innerHTML = `
     <span class="tag-pill-text">${cat.name}</span>
-    <svg class="tag-pill-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="${color.stroke}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon.svg}</svg>
+    <img class="tag-pill-icon" src="${icon.file}" alt="" width="15" height="15" aria-hidden="true">
   `;
   return pill;
 }
@@ -1530,7 +1546,7 @@ function createIconPicker({ selectedId, disabled = false, onChange }) {
   const updateBtnView = () => {
     const cur = getIconById(currentId);
     btn.innerHTML = `
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${cur.svg}</svg>
+      <img class="icon-picker-img" src="${cur.file}" alt="" width="16" height="16">
       <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
     `;
   };
@@ -1540,7 +1556,7 @@ function createIconPicker({ selectedId, disabled = false, onChange }) {
     opt.type = 'button';
     opt.className = `color-picker-option icon-picker-opt${ic.id === currentId ? ' selected' : ''}`;
     opt.title = ic.name;
-    opt.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic.svg}</svg>`;
+    opt.innerHTML = `<img class="icon-picker-img" src="${ic.file}" alt="" width="18" height="18" loading="lazy">`;
     opt.addEventListener('click', (e) => {
       e.stopPropagation();
       currentId = ic.id;
