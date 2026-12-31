@@ -1,7 +1,7 @@
 /* ==========================================================================
    [01] КОНФИГУРАЦИЯ SERVICE WORKER (ОФЛАЙН-КЭШ TIMEGRID)
    ========================================================================== */
-const CACHE_NAME = 'timegrid-v2-cache-21';
+const CACHE_NAME = 'timegrid-v2-cache-22';
 const CORE_ASSETS = [
   './',
   './index.html',

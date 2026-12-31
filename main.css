@@ -414,6 +414,17 @@ color: #F87171;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+/* Баланс пропорций в левом графике: ~1/3 под бублик, ~2/3 под легенду */
+#chartDistribution {
+  justify-content: space-evenly;
+}
+
+#chartDistribution .legend-list {
+  flex: 0 1 64%;
+  max-width: 340px;
+}
+
+
 .legend-item {
   display: flex;
   align-items: center;
