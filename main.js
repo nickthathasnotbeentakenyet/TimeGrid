@@ -1222,9 +1222,7 @@ function renderSideZone(zoneName, containerId, items) {
     left.title = 'Нажмите, чтобы изменить';
     left.addEventListener('click', () => editSideItem(card, zoneName, index));
 
-    const pill = document.createElement('span');
-    pill.className = 'tag-pill';
-    pill.textContent = cat.name;
+    const pill = renderCategoryPill(cat, color);
 
     const titleEl = document.createElement('span');
     titleEl.className = 'task-title';

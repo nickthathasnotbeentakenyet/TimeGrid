@@ -331,7 +331,7 @@ color: #F87171;
 .chart-body {
   display: flex;
   align-items: center;
-  justify-content: space-around;
+  justify-content: space-between;
   gap: 14px;
   min-height: 95px;
 }
@@ -407,6 +407,7 @@ color: #F87171;
   gap: 3px 8px;
   font-size: 10.5px;
   min-width: 0;
+  flex: 1;
 }
 
 .legend-list.is-two-cols {
