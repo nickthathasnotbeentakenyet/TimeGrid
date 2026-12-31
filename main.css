@@ -404,8 +404,8 @@ color: #F87171;
 .legend-list {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 3px 10px;
-  font-size: 11px;
+  gap: 3px 8px;
+  font-size: 10.5px;
   min-width: 0;
 }
 
@@ -1235,6 +1235,18 @@ select {
     display: none;
   }
 
+  #backlogList .tag-pill-text {
+    display: none !important;
+  }
+
+  #backlogList .tag-pill-icon {
+    display: block !important;
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
 
   /* В модалке настроек сжимаем правые элементы, отдавая максимум ширины названию категории */
   #settingsModal .color-picker-btn:not(.icon-picker-btn) {
@@ -1313,6 +1325,10 @@ select {
     text-overflow: ellipsis;
     min-width: 0;
   }
+  .hide-mobile {
+    display: none;
+  }
+
 
 }
 

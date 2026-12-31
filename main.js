@@ -724,7 +724,7 @@ function updateDayProgress() {
   const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
   const textEl = document.getElementById('dayProgressText');
   const fillEl = document.getElementById('dayProgressFill');
-  if (textEl) textEl.textContent = `${pct}% (${completed}/${total} задач)`;
+  if (textEl) textEl.innerHTML = `${pct}% (${completed}/${total}<span class="hide-mobile"> задач</span>)`;
 
   if (fillEl) {
     fillEl.style.width = `${pct}%`;
@@ -1847,7 +1847,7 @@ function renderStats() {
       </div>
     </div>
     <button type="button" class="legend-toggle-btn" aria-expanded="false">Показать легенду ▾</button>
-    <div class="legend-list">${distLegend}</div>
+    <div class="legend-list${legendColsClass}">${distLegend}</div>
   `;
 
   // 2. Вертикальные столбцы (Column chart) — Выполнение задач по категориям
